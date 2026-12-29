@@ -4,11 +4,13 @@ One page, in plain HTML, CSS and a small script. No build step, no dependencies,
 
 ## Look at it locally
 
+Check the page here before you push. GitHub Pages only shows what is already on `main`.
+
 ```
-python3 -m http.server 8000
+python3 -m http.server 8770
 ```
 
-Then open http://localhost:8000. Any other static server works too.
+Then open http://localhost:8770. If that port is taken, use another free port. Any static server works.
 
 ## Files
 
@@ -17,7 +19,7 @@ Then open http://localhost:8000. Any other static server works too.
 | `index.html` | All text and structure. Change copy here. |
 | `styles.css` | Fonts, colours, spacing and layout, in page order |
 | `marks.css` | Animation of the four project marks (partly generated, see `docs/DESIGN.md`) |
-| `script.js` | Plays the timeline and the marks, prepares the contact message |
+| `script.js` | Plays the timeline, the underlines and the marks, prepares the contact message |
 | `impressum.html`, `privacy.html` | Legal pages. Drafts, with blanks marked "To be added" |
 | `404.html` | Shown by GitHub Pages for unknown addresses |
 | `fonts/` | Host Grotesk and Literata, with their licences |

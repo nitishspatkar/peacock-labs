@@ -16,45 +16,113 @@ if (SITE_CODE) {
   document.head.append(tag);
 }
 
-/* Timeline: a quiet list beside the opening. The dates stay readable, the dot
-   moves down the line, and it pauses at year three. */
+/* Timeline: a quiet list beside the opening. The dates stay readable, and the
+   dot falls gently from day one to year ten. On a wide screen Day one starts
+   at the bottom of the first headline line, not at the top of the letters. */
 const years = $("years");
+const life = document.querySelector(".life");
+const headline = document.querySelector("#top h1");
 
-if (years && !still) {
+let falling = false;
+
+const placeLife = () => {
+  if (!life || !headline || falling) return;
+  const wide = matchMedia("(min-width: 901px)").matches;
+  if (!wide) {
+    life.style.setProperty("--shift", "0px");
+    return;
+  }
+  life.style.setProperty("--shift", "0px");
+  const probe = document.createElement("span");
+  probe.style.cssText = "display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline";
+  headline.insertBefore(probe, headline.firstChild);
+  const baseline = probe.getBoundingClientRect().top;
+  probe.remove();
+  const day = years?.querySelector("li");
+  const shift = day ? baseline - day.getBoundingClientRect().top : 0;
+  life.style.setProperty("--shift", `${Math.max(0, shift)}px`);
+};
+
+placeLife();
+if (headline) new ResizeObserver(placeLife).observe(headline);
+matchMedia("(min-width: 901px)").addEventListener("change", placeLife);
+
+const startYears = () => {
+  if (!years || still) return;
   const items = [...years.children];
   const box = years.parentElement;
-  const STUCK = 900; // it stops, on a Monday
-  const STEP = 850;
-  let at = 0;
+  falling = true;
 
   box.classList.add("play");
   box.insertAdjacentHTML("afterbegin", `<span class="now" aria-hidden="true"></span>`);
 
-  const place = (i) => {
-    at = i;
-    const mark = items[i].querySelector("b");
-    const y = mark.getBoundingClientRect().top - box.getBoundingClientRect().top + mark.offsetHeight / 2;
-    box.style.setProperty("--y", `${y}px`);
-    items.forEach((item, n) => item.classList.toggle("reached", n <= i));
+  const centres = () =>
+    items.map((item) => {
+      const mark = item.querySelector("b");
+      return mark.getBoundingClientRect().top - box.getBoundingClientRect().top + mark.offsetHeight / 2;
+    });
+
+  const markPassed = (y) => {
+    const marks = centres();
+    items.forEach((item, n) => item.classList.toggle("reached", y + 1 >= marks[n]));
   };
 
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const place = (y) => box.style.setProperty("--y", `${y}px`);
 
-  (async () => {
-    place(0);
-    for (let i = 1; i < items.length; i++) {
-      if (i === 4) {
-        box.classList.add("stopped");
-        await wait(STUCK);
-        box.classList.remove("stopped");
-      } else {
-        await wait(STEP);
-      }
-      place(i);
-    }
-  })();
+  const watch = () => {
+    const now = box.querySelector(".now");
+    const y = now.getBoundingClientRect().top + now.offsetHeight / 2 - box.getBoundingClientRect().top;
+    markPassed(y);
+    if (falling) requestAnimationFrame(watch);
+  };
 
-  new ResizeObserver(() => place(at)).observe(box);
+  const start = centres();
+  place(start[0]);
+  markPassed(start[0]);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      box.classList.add("fall");
+      place(centres().at(-1));
+      watch();
+      setTimeout(() => {
+        falling = false;
+        const end = centres().at(-1);
+        place(end);
+        markPassed(end);
+      }, 3100);
+    });
+  });
+
+  new ResizeObserver(() => {
+    if (falling) return;
+    const marks = centres();
+    place(marks.at(-1));
+    markPassed(marks.at(-1));
+  }).observe(box);
+};
+
+if (document.fonts?.ready) document.fonts.ready.then(() => {
+  placeLife();
+  startYears();
+});
+else startYears();
+
+/* What we do: the three verbs take a tail colour, once, when the heading arrives.
+   Without script, or with reduced motion, the finished underlines are simply there. */
+const say = document.querySelector(".say");
+
+if (say && !still && "IntersectionObserver" in window) {
+  say.classList.add("wait");
+  const drawn = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      drawn.disconnect();
+      say.classList.add("draw");
+    },
+    { threshold: 0.55 },
+  );
+  drawn.observe(say);
 }
 
 /* Projects: each mark plays once when it scrolls into view, and again when the

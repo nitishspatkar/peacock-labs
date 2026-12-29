@@ -25,16 +25,17 @@ The page answers a visitor's questions in this order: Is this for me? What do yo
 | `--line` | `#b5aea3` | `#4c463f` | Dividers |
 | `--blue` | `#2430c4` | `#99a3ff` | The one accent: marks, strike-through lines, focus |
 | `--field` | `#2430c4` | `#2029a0` | Blue areas with white text |
-| `--teal` | `#007a72` | `#45b8ac` | Logo only |
-| `--bronze` | `#b56a00` | `#e0a04a` | Logo only |
+| `--teal` | `#007a72` | `#45b8ac` | Logo, and the underline under "build" |
+| `--bronze` | `#b56a00` | `#e0a04a` | Logo, and the underline under "study" |
 
-Teal and bronze appear in the tail and nowhere else. If everything is colourful, the tail stops being special.
+Teal and bronze stay in the tail, apart from those two underlines. The words themselves stay in ink. Blue still underlines "teach", and remains the accent everywhere else.
 
 ## Type
 
 - **Host Grotesk** for headings, menu, buttons and labels. Weight 500 for headings, 600 for emphasis.
 - **Literata** for reading text, 17 pixels and up.
 - Sentence case everywhere. No capitals for labels, no coloured words in headings.
+- In What we do, study, build and teach may carry a short underline in bronze, teal and blue.
 
 ## Logo
 
