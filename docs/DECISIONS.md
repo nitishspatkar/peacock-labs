@@ -4,6 +4,7 @@ Newest first. Add an entry when a direction changes.
 
 ## 29 December 2026
 
+- **The ten-year list stays in the wide opening only.** On a smaller screen it stacked under the button and looked out of place. The headline still says the ten years.
 - **The ten-year drop is a little faster, and Day one starts at the bottom of the first headline line.** The first date had sat at the top of “Built”. The line stays in ink.
 - **The ten-year list has more air, and Day one sits with the headline.** The steps were packed together, and the list sat low beside the button.
 - **The ten-year dot falls without stopping, the project marks are smaller, and the questions line sits under its heading.** The pause at year three made the list feel stepped. The drawings were louder than the project texts. The sentence beside "Ask this instead" was easy to miss.

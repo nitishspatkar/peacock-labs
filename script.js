@@ -16,9 +16,9 @@ if (SITE_CODE) {
   document.head.append(tag);
 }
 
-/* Timeline: a quiet list beside the opening. The dates stay readable, and the
-   dot falls gently from day one to year ten. On a wide screen Day one starts
-   at the bottom of the first headline line, not at the top of the letters. */
+/* Timeline: a quiet list beside the opening, on a wide screen only. The dates
+   stay readable, and the dot falls gently from day one to year ten. Day one
+   starts at the bottom of the first headline line, not at the top of the letters. */
 const years = $("years");
 const life = document.querySelector(".life");
 const headline = document.querySelector("#top h1");
@@ -45,10 +45,11 @@ const placeLife = () => {
 
 placeLife();
 if (headline) new ResizeObserver(placeLife).observe(headline);
-matchMedia("(min-width: 901px)").addEventListener("change", placeLife);
+const wideScreen = matchMedia("(min-width: 901px)");
 
 const startYears = () => {
-  if (!years || still) return;
+  if (!years || still || !wideScreen.matches || years.dataset.started) return;
+  years.dataset.started = "1";
   const items = [...years.children];
   const box = years.parentElement;
   falling = true;
@@ -101,6 +102,11 @@ const startYears = () => {
     markPassed(marks.at(-1));
   }).observe(box);
 };
+
+wideScreen.addEventListener("change", () => {
+  placeLife();
+  startYears();
+});
 
 if (document.fonts?.ready) document.fonts.ready.then(() => {
   placeLife();
