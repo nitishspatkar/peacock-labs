@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# Private notes. Never commit these.
+*.private.md
