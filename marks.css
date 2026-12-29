@@ -4,12 +4,12 @@
    Do not edit the numbers by hand. See docs/DESIGN.md. */
 /* Marks act out their titles once, when they scroll into view. The end state is the drawing itself, so nothing is lost without motion. */
 .proj svg{overflow:visible}.proj .t{fill:var(--line)}
-.play .aa .a{animation:aal 1.3s cubic-bezier(.5,0,.3,1) both paused}.play .aa .c{animation:aad 1.3s cubic-bezier(.5,0,.3,1) both paused}
+.aa .a{transform-box:fill-box;transform-origin:left center}.play .aa .a{animation:aaw 1.3s cubic-bezier(.5,0,.3,1) both paused}.play .aa .c{animation:aad 1.3s cubic-bezier(.5,0,.3,1) both paused}
 .play .m2 .a{transform-origin:98px 28px;animation:swing 1.6s both paused}
 .play .m2 .c{transform-origin:38px 95.5px;animation:squash 1.6s both paused}
 .play .m3 .a{animation:draw 1.5s cubic-bezier(.5,0,.3,1) both paused}
 .play .m3 .c{transform-origin:50px 50px;animation:orbit 1.5s cubic-bezier(.5,0,.3,1) both paused}
-@keyframes aal{from{transform:translateX(-100px)}}@keyframes aad{from{transform:translateX(-46px)}}
+@keyframes aaw{from{transform:scaleX(0)}}@keyframes aad{from{transform:translateX(-46px)}}
 /* the hammer flattens the dot, lifts, and the dot springs back as if nothing happened */
 @keyframes swing{from{transform:rotate(16deg);animation-timing-function:ease-out}22%{transform:rotate(26deg);animation-timing-function:cubic-bezier(.7,0,1,.7)}40%,52%{transform:rotate(-23.5deg);animation-timing-function:cubic-bezier(.3,0,.2,1)}72%{transform:rotate(4deg)}to{transform:none}}
 @keyframes squash{from,37.5%{transform:none}40%,53%{transform:scale(1.45,.35)}60%{transform:scale(1.2,.7)}70%{transform:scale(.88,1.13)}81%{transform:scale(1.07,.93)}91%{transform:scale(.98,1.02)}to{transform:none}}

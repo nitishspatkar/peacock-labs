@@ -24,7 +24,7 @@ Tick things off, add lines, delete what no longer matters. Private points (name 
 ## Find out
 
 - [ ] Show the page to five people for ten seconds. Can they say what we do?
-- [ ] Do people drag the timeline? If fewer than half do, let it play by itself again.
+- [ ] On a laptop, does the opening leave room to see that there is more below?
 
 ## Keep it this way
 

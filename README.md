@@ -17,7 +17,7 @@ Then open http://localhost:8000. Any other static server works too.
 | `index.html` | All text and structure. Change copy here. |
 | `styles.css` | Fonts, colours, spacing and layout, in page order |
 | `marks.css` | Animation of the four project marks (partly generated, see `docs/DESIGN.md`) |
-| `script.js` | Plays the marks, prepares the contact message |
+| `script.js` | Plays the timeline and the marks, prepares the contact message |
 | `impressum.html`, `privacy.html` | Legal pages. Drafts, with blanks marked "To be added" |
 | `404.html` | Shown by GitHub Pages for unknown addresses |
 | `fonts/` | Host Grotesk and Literata, with their licences |

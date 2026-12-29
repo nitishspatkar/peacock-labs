@@ -4,6 +4,8 @@ Newest first. Add an entry when a direction changes.
 
 ## 29 December 2026
 
+- **The ten-year line sits in the opening, and plays by itself.** The drag took a full band of space and asked for a gesture. A trial: a quiet vertical list, a moving dot, and a pause at year three. Without motion, every date is simply there.
+- **The ten-year line stays quiet, and Accept All moves as one switch.** The first list used a blue line and hidden dates. The old switch mask travelled farther than the knob, so the fill lagged.
 - **GoatCounter for statistics, not Google Analytics.** It needs no cookies, so the page can do without a consent banner. Prepared, but off until there is an account.
 - **The visitor drags the timeline.** It played by itself first. Dragging lets people go through the ten years themselves, and the dot refuses to move at year three because the text says so. This is a trial.
 - **Impressum and privacy pages exist as drafts,** with marked blanks until the company is registered.
