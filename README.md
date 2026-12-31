@@ -19,10 +19,10 @@ Then open http://localhost:8770. If that port is taken, use another free port. A
 | `index.html` | All text and structure. Change copy here. |
 | `styles.css` | Fonts, colours, spacing and layout, in page order |
 | `marks.css` | Animation of the four project marks (partly generated, see `docs/DESIGN.md`) |
-| `script.js` | Plays the timeline, the underlines and the marks, prepares the contact message |
+| `script.js` | Opens the articles in the grids, plays the project marks, prepares the contact message |
 | `impressum.html`, `privacy.html` | Legal pages. Drafts, with blanks marked "To be added" |
 | `404.html` | Shown by GitHub Pages for unknown addresses |
-| `fonts/` | Host Grotesk and Literata, with their licences |
+| `fonts/` | Schibsted Grotesk and STIX Two Text, with their licences |
 | `images/` | Logo and browser icon |
 | `TODO.md` | What is open, what to decide, and what to keep |
 | `docs/DESIGN.md` | Design principles, colours, type, marks and voice |

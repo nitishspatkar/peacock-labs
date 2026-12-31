@@ -6,253 +6,532 @@
     <title>Peacock Labs</title>
     <meta
       name="description"
-      content="With AI, anyone can build the software they need. We are a small Swiss company that helps people do it properly, so they still understand it years later."
+      content="We make AI-built software understandable, maintainable and dependable. A Swiss software engineering company grounded in research."
     />
     <!-- Remove the next line at launch. -->
     <meta name="robots" content="noindex" />
     <meta property="og:title" content="Peacock Labs" />
     <meta
       property="og:description"
-      content="With AI, anyone can build the software they need. We are a small Swiss company that helps people do it properly, so they still understand it years later."
+      content="We make AI-built software understandable, maintainable and dependable. A Swiss software engineering company grounded in research."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#dfdbd3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1d1b18" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="marks.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-
-    <header class="wrap">
+    <header class="wrap" id="top">
       <a class="brand" href="#top"
         ><svg class="mark" aria-hidden="true" viewBox="8 42.3 88 51.7" xmlns="http://www.w3.org/2000/svg">
           <path fill="var(--bronze)" d="M14.2 69.0L10.5 55.5A5.5 5.5 0 0 1 21.5 55.5L17.8 69.0Z" />
           <path fill="var(--teal)" d="M20.1 69.5L24.4 46.1A6.8 6.8 0 0 1 36.9 51.2L23.4 70.8Z" />
           <path fill="var(--teal)" d="M25.4 72.2L44.3 44.4A8.0 8.0 0 0 1 55.6 55.7L27.8 74.6Z" />
-          <path fill="var(--blue)" d="M29.2 76.6L67.1 53.1A9.0 9.0 0 0 1 74.0 69.7L30.5 79.9Z" />
-          <path fill="var(--blue)" d="M31.0 82.2L86.0 74.0A10.0 10.0 0 0 1 86.0 94.0L31.0 85.8Z" />
+          <path fill="var(--accent)" d="M29.2 76.6L67.1 53.1A9.0 9.0 0 0 1 74.0 69.7L30.5 79.9Z" />
+          <path fill="var(--accent)" d="M31.0 82.2L86.0 74.0A10.0 10.0 0 0 1 86.0 94.0L31.0 85.8Z" />
           <path fill="var(--ink)" d="M8 84a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z" /></svg
-        ><span>Peacock Labs</span></a
+        >Peacock Labs</a
       >
       <nav aria-label="Main">
-        <a href="#work">What we do</a><a href="#projects">Projects</a><a href="#about">About</a
+        <a href="#help">Services</a><a href="#projects">Research</a><a href="#about">About</a
         ><a href="#contact">Contact</a>
       </nav>
     </header>
-
     <main id="main">
-      <section id="top">
-        <div class="wrap opening">
+      <div class="wrap">
+        <section class="hero">
+          <h1>
+            We make <span class="nowrap">AI-built</span> software understandable, maintainable and dependable.
+          </h1>
+          <p>
+            Peacock Labs is a Swiss software engineering company grounded in research. We assess how software
+            is developed, identify where cost and risk arise, engineer the tools that are missing, and prepare
+            teams to manage the result independently.
+          </p>
+        </section>
+        <section id="help">
+          <div class="heading">
+            <h2>Selected areas of work</h2>
+            <p>
+              These examples illustrate how we support organisations. Every engagement is shaped by your
+              software, your teams and your objectives.
+            </p>
+          </div>
+          <div class="grid" data-n="3">
+            <article class="cell" id="s1">
+              <h3>
+                <button type="button" aria-controls="b0">
+                  Stabilising <span class="nowrap">business-critical</span> software
+                </button>
+              </h3>
+              <p class="lead">
+                For applications that perform well today but have become difficult and risky to change.
+              </p>
+              <div class="body" id="b0">
+                <div class="text">
+                  <p>
+                    Software that began as a prototype often becomes part of daily operations before it has
+                    been engineered for that role. Documentation and tests are incomplete, the original author
+                    is no longer available, and the consequences of a change are difficult to predict.
+                  </p>
+                  <p>
+                    We analyse the code together with your team, identify fragile and sound components, and
+                    protect critical functions with automated tests. We then support your developers through
+                    the first changes. Where replacement is the more economical option, we recommend it and
+                    set out the reasons.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Documented assessment of structure and risks</li>
+                    <li>Automated tests for critical functions</li>
+                    <li>A team qualified to carry out further changes</li>
+                  </ul>
+                  <a class="button" href="#contact" data-topic="Stabilising business-critical software"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell" id="s2">
+              <h3>
+                <button type="button" aria-controls="b1">Assessing the impact of AI on development</button>
+              </h3>
+              <p class="lead">
+                For teams that work with AI every day and require reliable evidence of its value.
+              </p>
+              <div class="body" id="b1">
+                <div class="text">
+                  <p>
+                    Faster code production does not by itself establish a return. Review effort, corrections
+                    and long-term maintenance belong in the same calculation. Licence figures and general
+                    industry studies cannot provide this picture for your organisation.
+                  </p>
+                  <p>
+                    We examine your repositories and review processes and interview the people involved. Time
+                    saved is assessed against additional effort, quality and running cost. Our report states
+                    both the findings and their limits, and gives management and engineering a common basis
+                    for decisions.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Assessment based on your own projects</li>
+                    <li>Guidelines for the use and verification of AI</li>
+                    <li>A method for repeating the assessment internally</li>
+                  </ul>
+                  <a class="button" href="#contact" data-topic="Assessing the impact of AI on development"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell" id="s3">
+              <h3>
+                <button type="button" aria-controls="b2">Evaluating AI features before investment</button>
+              </h3>
+              <p class="lead">For product decisions that call for evidence on quality, cost and risk.</p>
+              <div class="body" id="b2">
+                <div class="text">
+                  <p>
+                    An AI feature merits investment when it addresses a genuine user need, operates at a
+                    justifiable cost and handles errors responsibly. These conditions can be examined before a
+                    full development budget is committed.
+                  </p>
+                  <p>
+                    We define the task and the quality criteria with you, develop a focused prototype and
+                    evaluate it with realistic data and future users. We compare models of different sizes
+                    with conventional software and recommend the simplest solution that meets the
+                    requirements.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Prototype evaluated with future users</li>
+                    <li>Figures on quality, running cost and energy use</li>
+                    <li>Substantiated recommendation for or against investment</li>
+                  </ul>
+                  <a class="button" href="#contact" data-topic="Evaluating AI features before investment"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell" id="s4">
+              <h3>
+                <button type="button" aria-controls="b3">
+                  Enabling specialists to build their own software
+                </button>
+              </h3>
+              <p class="lead">
+                For business experts who create tools with AI and need a sound engineering foundation.
+              </p>
+              <div class="body" id="b3">
+                <div class="text">
+                  <p>
+                    AI allows people with deep knowledge of their field to develop software themselves. We
+                    regard this as a significant opportunity. Once colleagues rely on such a tool, it must
+                    meet the standards of any dependable software, including access control, backups, testing
+                    and clear responsibility.
+                  </p>
+                  <p>
+                    Our training is based on the tools your specialists have already created. Participants
+                    learn to specify requirements precisely, verify results systematically and recognise when
+                    professional engineering support is required.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Review and improvement of existing tools</li>
+                    <li>A practical procedure for safe changes</li>
+                    <li>Specialists able to assess the quality of their software</li>
+                  </ul>
+                  <a
+                    class="button"
+                    href="#contact"
+                    data-topic="Enabling specialists to build their own software"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell" id="s5">
+              <h3>
+                <button type="button" aria-controls="b4">
+                  Turning user feedback into development priorities
+                </button>
+              </h3>
+              <p class="lead">
+                For organisations that receive more feedback than they can evaluate systematically.
+              </p>
+              <div class="body" id="b4">
+                <div class="text">
+                  <p>
+                    Reviews, emails and support requests contain valuable information about how software
+                    performs in practice. Much of it is lost between the first report and the development
+                    team, and priorities are then set on an incomplete basis.
+                  </p>
+                  <p>
+                    We have developed a tool that ranks user feedback and identifies the related parts of the
+                    code. We establish with you which feedback should inform decisions, and integrate a
+                    suitable solution into your existing systems and processes.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Traceability from user report to source code</li>
+                    <li>Transparent criteria for setting priorities</li>
+                    <li>A solution owned by your organisation, including source code</li>
+                  </ul>
+                  <a
+                    class="button"
+                    href="#contact"
+                    data-topic="Turning user feedback into development priorities"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell" id="s6">
+              <h3>
+                <button type="button" aria-controls="b5">Safeguarding critical system knowledge</button>
+              </h3>
+              <p class="lead">For systems that depend on the experience of one or two individuals.</p>
+              <div class="body" id="b5">
+                <div class="text">
+                  <p>
+                    Long-standing employees know why a system was designed in a particular way, which
+                    dependencies matter and what has failed in the past. When this knowledge is held by one
+                    person, it becomes an operational risk.
+                  </p>
+                  <p>
+                    We work with these experts and their designated colleagues to reconstruct the decisions
+                    that remain relevant and document them concisely. Responsibility is then transferred
+                    through practical work on the system, with the expert available for guidance.
+                  </p>
+                </div>
+                <div class="result">
+                  <h4>Deliverables</h4>
+                  <ul>
+                    <li>Concise record of essential design decisions</li>
+                    <li>Designated colleagues prepared to take over</li>
+                    <li>Greater continuity during absence and succession</li>
+                  </ul>
+                  <a class="button" href="#contact" data-topic="Safeguarding critical system knowledge"
+                    >Discuss this topic</a
+                  >
+                </div>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <div class="more">
+              <h3>Your question may be a different one</h3>
+              <p>
+                Our expertise applies wherever software has to be understood, maintained or developed further.
+                Describe your situation, and we will tell you whether and how we can contribute.
+              </p>
+              <a class="button" href="#contact" data-topic="">Describe your situation</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="middle">
+        <section class="question inverted">
+          <div class="wrap">
+            <h2>Who will maintain what you build?</h2>
+            <p>
+              AI has reduced the time required to create software. The obligation to operate it, maintain it
+              and answer for it remains. We help organisations meet that obligation with confidence.
+            </p>
+          </div>
+        </section>
+        <section class="wrap approach">
+          <h2>Our approach</h2>
+          <div class="steps">
+            <h3>Evidence before recommendations</h3>
+            <p>
+              We interview the people who develop and use your software, analyse the code and examine how
+              changes are made. Our recommendations rest on findings from your organisation.
+            </p>
+            <h3>Transparent assessment</h3>
+            <p>
+              We document where time, money and energy are spent, where risks lie and how certain each finding
+              is. This gives management and engineering a common basis for decisions.
+            </p>
+            <h3>Solutions designed for your environment</h3>
+            <p>
+              We develop tools, tests and procedures that fit the way your teams work. The results belong to
+              your organisation, including the source code.
+            </p>
+            <h3>Lasting independence</h3>
+            <p>
+              Your teams are involved from the outset and assume responsibility step by step. An engagement is
+              complete when they can explain, test and develop the software further on their own.
+            </p>
+          </div>
+        </section>
+        <section class="split">
           <div>
-            <h1>Built by lunch. Yours for ten years.</h1>
-            <p class="lede">
-              With AI, anyone can build the software they need. We think they should. We help organisations do
-              it properly, so their people still understand it, trust it and can change it years later.
-            </p>
-            <a class="go" href="#contact">Tell us what you are building</a>
-          </div>
-          <div class="life">
-            <ol id="years">
-              <li><b>Day one</b>It works. You feel like a genius.</li>
-              <li><b>Month one</b>Your colleagues want it too.</li>
-              <li><b>Year one</b>The whole department runs on it.</li>
-              <li><b>Year three</b>Something changes underneath. It stops, on a Monday.</li>
-              <li><b>Year ten</b>Still running, and somebody still knows why. That part is our job.</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="work">
-        <div class="wrap">
-          <h2 class="say">
-            We <span class="verb study">study</span> how your software really gets made. We
-            <span class="verb build">build</span> what is missing. We
-            <span class="verb teach">teach</span> your people to do it without us. Then we leave.
-          </h2>
-          <div class="under">
+            <h2>AI in software development</h2>
             <p>
-              You see what your software costs in money, debt, energy and patience. Your people, developers or
-              not, learn to build with AI, test what comes back and change it later.
+              AI changes how your teams work. Success depends on how precisely they specify a task, how
+              thoroughly they verify the result, and whether they can still explain it years later.
             </p>
+          </div>
+          <div class="inverted">
+            <h2>AI in software products</h2>
             <p>
-              AI can help make your software, or it can be part of it. The first changes how your people work.
-              The second changes what your users get. We do not mix them up.
+              AI changes what your users receive. Success depends on the quality of the answers, the cost of
+              providing them, and clear accountability when an answer is wrong.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section id="questions">
-        <div class="wrap">
-          <div class="intro">
-            <h2>Ask this instead</h2>
-            <p>
-              Software gets easier to trust when you ask it harder questions. You do not need to be a
-              developer to ask them.
-            </p>
-          </div>
-          <ul class="swap">
-            <li>
-              <del>Does it work?</del><ins>How would we know if it stopped?</ins>
-              <p>A test that cannot fail is decoration.</p>
-            </li>
-            <li>
-              <del>Who wrote this?</del><ins>Who can explain this?</ins>
-              <p>Nobody? Then it does not go in, whoever or whatever wrote it.</p>
-            </li>
-            <li>
-              <del>How fast can we add it?</del><ins>Who will own it afterwards?</ins>
-              <p>If the answer is “the team”, ask which one of them.</p>
-            </li>
-            <li>
-              <del>Is anyone complaining?</del><ins>When can we delete it?</ins>
-              <p>Deleting is maintenance too.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="projects">
-        <div class="wrap shelf">
-          <div class="top">
-            <h2>Problems we could not leave alone</h2>
-            <p>Ordinary annoyances, taken unusually seriously. You may recognise one or two.</p>
-          </div>
-          <ul class="proj">
-            <li>
-              <svg class="aa" viewBox="0 0 100 100" aria-hidden="true">
-                <rect class="t" x="4" y="27" width="92" height="46" rx="23" />
-                <circle class="f" cx="27" cy="50" r="23" />
-                <rect class="f a" x="27" y="27" width="46" height="46" />
-                <circle class="f c" cx="73" cy="50" r="23" />
-                <circle class="d c" cx="73" cy="50" r="16" />
-              </svg>
-              <div>
-                <h3>Accept All</h3>
+          <p class="both">
+            We advise on both areas and assess them separately, because their risks, costs and measures of
+            success differ.
+          </p>
+        </section>
+        <section class="wrap posts" id="projects">
+          <h2>Questions we have investigated</h2>
+          <p class="lede">
+            Research is the foundation of our work. Four projects show how we examine a question and what we
+            develop from the answers.
+          </p>
+          <div class="grid" data-n="4">
+            <article class="cell post">
+              <h3><button type="button" aria-controls="q0">What did AI contribute to this code?</button></h3>
+              <p class="lead">An editor extension that documents how AI-generated code came about.</p>
+              <div class="body" id="q0">
                 <p>
-                  Teams let AI write their code, but can't tell whether it helps. We made it possible to see,
-                  instead of guess.
+                  Once a developer has accepted code from an AI, its origin is difficult to reconstruct. We
+                  developed an extension for the development environment that records what was requested, what
+                  the AI returned and what had to be corrected.
+                </p>
+                <p class="relevance">
+                  Relevant for organisations that must account for the code they operate.
                 </p>
               </div>
-            </li>
-            <li>
-              <svg class="m2" viewBox="0 0 100 100" aria-hidden="true">
-                <circle class="d c" cx="38" cy="82" r="13.5" />
-                <path class="f a" d="M98.7 30.9L36.0 60.5A17.0 17.0 0 0 1 28.0 27.4L97.3 25.1Z" />
-              </svg>
-              <div>
-                <h3>Overkill</h3>
-                <p>
-                  People use the most powerful AI for the simplest questions, because nothing shows them what
-                  that costs. We made the cost visible. More than half the time, they chose the smallest
-                  model.
-                </p>
+              <div class="drawing">
+                <svg class="aa" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect class="t" x="4" y="27" width="92" height="46" rx="23" />
+                  <circle class="f" cx="27" cy="50" r="23" />
+                  <rect class="f a" x="27" y="27" width="46" height="46" />
+                  <circle class="f c" cx="73" cy="50" r="23" />
+                  <circle class="d c" cx="73" cy="50" r="16" />
+                </svg>
+                <p class="caption">Accept All</p>
               </div>
-            </li>
-            <li>
-              <svg class="m3" viewBox="0 0 100 100" aria-hidden="true">
-                <mask id="ring">
-                  <circle
-                    class="a"
-                    cx="50"
-                    cy="50"
-                    r="36"
-                    fill="none"
-                    stroke="#fff"
-                    stroke-width="26"
-                    pathLength="360"
-                    stroke-dasharray="314 360"
-                    transform="rotate(-47 50 50)"
-                  />
-                </mask>
-                <g mask="url(#ring)">
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell post">
+              <h3><button type="button" aria-controls="q1">How much AI does a task require?</button></h3>
+              <p class="lead">A chat assistant that offers AI models of three different sizes.</p>
+              <div class="body" id="q1">
+                <p>
+                  Many routine requests do not require the largest available model. We developed an assistant
+                  that offers a small, a medium and a large model. In our trial, the small model received more
+                  than half of the questions.
+                </p>
+                <p class="relevance">Relevant for organisations that manage the cost and energy use of AI.</p>
+                <a href="https://arxiv.org/abs/2606.10861" data-goatcounter-click="paper-overkill"
+                  >Read the paper on arXiv</a
+                >
+              </div>
+              <div class="drawing">
+                <svg class="m2" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="d c" cx="38" cy="82" r="13.5" />
+                  <path class="f a" d="M98.7 30.9L36.0 60.5A17.0 17.0 0 0 1 28.0 27.4L97.3 25.1Z" />
+                </svg>
+                <p class="caption">Overkill</p>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell post">
+              <h3>
+                <button type="button" aria-controls="q2">Which code does a user complaint concern?</button>
+              </h3>
+              <p class="lead">A tool that connects app reviews with the underlying source code.</p>
+              <div class="body" id="q2">
+                <p>
+                  App reviews describe real problems, usually without technical detail. We developed a tool
+                  that converts reviews into a ranked list and identifies the parts of the code to which each
+                  one relates.
+                </p>
+                <p class="relevance">Relevant for organisations with a large volume of user feedback.</p>
+              </div>
+              <div class="drawing">
+                <svg class="m3" viewBox="0 0 100 100" aria-hidden="true">
+                  <mask id="ring">
+                    <circle
+                      class="a"
+                      cx="50"
+                      cy="50"
+                      r="36"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="26"
+                      pathLength="360"
+                      stroke-dasharray="314 360"
+                      transform="rotate(-47 50 50)"
+                    />
+                  </mask>
+                  <g mask="url(#ring)">
+                    <path
+                      class="f"
+                      d="M77.9 24.9L80.5 27.9L82.8 31.1L84.7 34.6L86.3 38.3L87.5 42.2L88.3 46.1L88.7 50.2L88.6 54.3L88.1 58.4L87.2 62.4L85.8 66.3L84.0 70.0L81.9 73.6L79.3 77.0L76.4 80.0L73.2 82.8L69.7 85.2L66.0 87.2L62.0 88.8L57.9 90.1L53.7 90.8L49.3 91.2L45.0 91.0L40.7 90.4L36.4 89.4L32.3 87.9L28.3 86.0L24.5 83.6L21.0 80.9L17.8 77.7L14.9 74.3L12.4 70.5L10.3 66.5L8.6 62.3L7.4 57.9L6.6 53.4L6.3 48.8L6.6 44.2L7.2 39.6L8.4 35.1L10.1 30.8L12.2 26.6L14.7 22.6L17.7 19.0L21.0 15.6L24.7 12.6L28.7 10.0L33.0 7.8A9.5 9.5 0 0 1 40.1 25.4L40.1 25.4L37.5 26.5L35.0 27.8L32.6 29.4L30.4 31.2L28.4 33.3L26.6 35.5L25.1 38.0L23.8 40.6L22.8 43.4L22.1 46.3L21.7 49.2L21.6 52.2L21.8 55.2L22.4 58.2L23.2 61.2L24.4 64.0L25.9 66.7L27.7 69.3L29.7 71.6L32.0 73.8L34.5 75.7L37.2 77.3L40.1 78.7L43.1 79.7L46.3 80.4L49.5 80.8L52.8 80.9L56.0 80.6L59.3 79.9L62.4 78.9L65.5 77.6L68.4 76.0L71.2 74.0L73.7 71.8L76.0 69.3L78.0 66.5L79.7 63.5L81.2 60.4L82.2 57.1L83.0 53.7L83.3 50.2L83.3 46.6L83.0 43.1L82.2 39.6L81.1 36.2L79.6 33.0L77.8 29.8L75.6 26.9Z"
+                    />
+                  </g>
+                  <circle class="d c" cx="68" cy="17" r="9.5" />
+                </svg>
+                <p class="caption">Close the Loop</p>
+              </div>
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+            <article class="cell post">
+              <h3><button type="button" aria-controls="q3">Which meetings justify the time?</button></h3>
+              <p class="lead">A study of how participants rate meetings immediately afterwards.</p>
+              <div class="body" id="q3">
+                <p>
+                  We asked participants to assess each meeting directly after it ended, while their
+                  impressions were fresh. In this small study, unplanned meetings were among the most useful.
+                </p>
+                <p class="relevance">Relevant for organisations reviewing how teams coordinate their work.</p>
+                <a href="https://doi.org/10.4230/LIPIcs.ESEM.2026.7" data-goatcounter-click="paper-meetings"
+                  >Read the paper, ESEM 2026</a
+                >
+              </div>
+              <div class="drawing">
+                <svg class="ea" viewBox="0 0 100 100" aria-hidden="true">
                   <path
-                    class="f"
-                    d="M77.9 24.9L80.5 27.9L82.8 31.1L84.7 34.6L86.3 38.3L87.5 42.2L88.3 46.1L88.7 50.2L88.6 54.3L88.1 58.4L87.2 62.4L85.8 66.3L84.0 70.0L81.9 73.6L79.3 77.0L76.4 80.0L73.2 82.8L69.7 85.2L66.0 87.2L62.0 88.8L57.9 90.1L53.7 90.8L49.3 91.2L45.0 91.0L40.7 90.4L36.4 89.4L32.3 87.9L28.3 86.0L24.5 83.6L21.0 80.9L17.8 77.7L14.9 74.3L12.4 70.5L10.3 66.5L8.6 62.3L7.4 57.9L6.6 53.4L6.3 48.8L6.6 44.2L7.2 39.6L8.4 35.1L10.1 30.8L12.2 26.6L14.7 22.6L17.7 19.0L21.0 15.6L24.7 12.6L28.7 10.0L33.0 7.8A9.5 9.5 0 0 1 40.1 25.4L40.1 25.4L37.5 26.5L35.0 27.8L32.6 29.4L30.4 31.2L28.4 33.3L26.6 35.5L25.1 38.0L23.8 40.6L22.8 43.4L22.1 46.3L21.7 49.2L21.6 52.2L21.8 55.2L22.4 58.2L23.2 61.2L24.4 64.0L25.9 66.7L27.7 69.3L29.7 71.6L32.0 73.8L34.5 75.7L37.2 77.3L40.1 78.7L43.1 79.7L46.3 80.4L49.5 80.8L52.8 80.9L56.0 80.6L59.3 79.9L62.4 78.9L65.5 77.6L68.4 76.0L71.2 74.0L73.7 71.8L76.0 69.3L78.0 66.5L79.7 63.5L81.2 60.4L82.2 57.1L83.0 53.7L83.3 50.2L83.3 46.6L83.0 43.1L82.2 39.6L81.1 36.2L79.6 33.0L77.8 29.8L75.6 26.9Z"
+                    class="s a"
+                    d="M6 26V80Q6 86 12 86H84Q90 86 90 80V26H6L43.34 56.22Q48 60 52.66 56.22L90 26"
+                    pathLength="389.8"
+                    stroke-dasharray="389.8 900"
                   />
-                </g>
-                <circle class="d c" cx="68" cy="17" r="9.5" />
-              </svg>
-              <div>
-                <h3>Close the Loop</h3>
-                <p>
-                  Our users keep complaining. Where do we start? With the right complaint, and the right place
-                  in the code.
-                </p>
+                  <circle class="d c" cx="90" cy="26" r="9.5" />
+                </svg>
+                <p class="caption">Could Have Been an Email</p>
               </div>
-            </li>
-            <li>
-              <svg class="ea" viewBox="0 0 100 100" aria-hidden="true">
-                <path
-                  class="s a"
-                  d="M6 26V80Q6 86 12 86H84Q90 86 90 80V26H6L43.34 56.22Q48 60 52.66 56.22L90 26"
-                  pathLength="389.8"
-                  stroke-dasharray="389.8 900"
-                />
-                <circle class="d c" cx="90" cy="26" r="9.5" />
-              </svg>
-              <div>
-                <h3>Could Have Been an Email</h3>
-                <p>
-                  Everyone wants fewer meetings, but cutting them is guesswork. We found out which ones break
-                  people's focus and which are worth keeping.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="wrap who">
+              <span class="toggle" aria-hidden="true"></span>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="end">
+        <section class="wrap about" id="about">
           <svg class="mark" aria-hidden="true" viewBox="8 42.3 88 51.7" xmlns="http://www.w3.org/2000/svg">
             <path fill="var(--bronze)" d="M14.2 69.0L10.5 55.5A5.5 5.5 0 0 1 21.5 55.5L17.8 69.0Z" />
             <path fill="var(--teal)" d="M20.1 69.5L24.4 46.1A6.8 6.8 0 0 1 36.9 51.2L23.4 70.8Z" />
             <path fill="var(--teal)" d="M25.4 72.2L44.3 44.4A8.0 8.0 0 0 1 55.6 55.7L27.8 74.6Z" />
-            <path fill="var(--blue)" d="M29.2 76.6L67.1 53.1A9.0 9.0 0 0 1 74.0 69.7L30.5 79.9Z" />
-            <path fill="var(--blue)" d="M31.0 82.2L86.0 74.0A10.0 10.0 0 0 1 86.0 94.0L31.0 85.8Z" />
+            <path fill="var(--accent)" d="M29.2 76.6L67.1 53.1A9.0 9.0 0 0 1 74.0 69.7L30.5 79.9Z" />
+            <path fill="var(--accent)" d="M31.0 82.2L86.0 74.0A10.0 10.0 0 0 1 86.0 94.0L31.0 85.8Z" />
             <path fill="var(--ink)" d="M8 84a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z" />
           </svg>
           <div>
-            <h2>The tail is spectacular. The peacock has to carry it.</h2>
+            <h2>Researchers and engineers</h2>
             <p>
-              That is software, and that is the name. We are a small Swiss company of researchers and
-              engineers. Between us, we have studied how people build software, taught it, and built our own.
+              Our team combines experience in empirical research, professional software development and
+              teaching. We apply scientific rigour to practical decisions and build software that is designed
+              to last.
             </p>
-            <!-- Names go here: <p class="name">First Last, First Last</p> -->
+            <ul class="fields">
+              <li>Empirical studies of software teams</li>
+              <li>Requirements engineering</li>
+              <li>AI-assisted development</li>
+              <li>Custom software tools</li>
+              <li>Teaching and training</li>
+            </ul>
+            <!-- Names and one line of background each go here. -->
           </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="wrap reach">
-          <div>
-            <h2>What are you building?</h2>
-            <p>
-              Or stuck with? Tell us what it does, who needs it and what worries you. No project brief
-              required.
-            </p>
-            <a class="mail" id="mail" href="mailto:hello@peacock-labs.example">hello@peacock-labs.example</a>
-          </div>
-          <div>
-            <label for="message">Your message</label>
-            <textarea id="message" placeholder="Two people understand it. One is on holiday."></textarea>
-            <div class="acts">
-              <a id="send" data-goatcounter-click="contact-email" href="mailto:hello@peacock-labs.example"
-                >Open in your email app</a
-              ><button type="button" id="copy" data-goatcounter-click="contact-copy">
-                Copy message and address
-              </button>
+        </section>
+        <section class="contact inverted" id="contact">
+          <div class="wrap">
+            <h2>Discuss your situation with us</h2>
+            <div class="intro">
+              <p>
+                Outline your software, the people who depend on it and the decision you are facing. A short
+                description is sufficient.
+              </p>
+              <p>
+                In an initial conversation we clarify your requirements, explain how we would proceed and
+                state openly whether we are the right partner.
+              </p>
             </div>
-            <div id="said" role="status">This page sends nothing. You do.</div>
+            <form onsubmit="return false">
+              <label for="message">Your message</label><textarea id="message"></textarea
+              ><a
+                class="button"
+                id="send"
+                data-goatcounter-click="contact-email"
+                href="mailto:hello@peacock-labs.example"
+                >Open in your email app</a
+              ><button type="button" id="copy" data-goatcounter-click="contact-copy">Copy the message</button>
+              <p class="small">
+                Your message is sent from your own email account, to
+                <a id="mail" href="mailto:hello@peacock-labs.example">hello@peacock-labs.example</a>
+              </p>
+              <p class="small" id="said" role="status"></p>
+            </form>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
     <footer class="wrap">
       <span>Peacock Labs, Switzerland (working name)</span>

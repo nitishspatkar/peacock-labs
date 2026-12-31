@@ -16,150 +16,82 @@ if (SITE_CODE) {
   document.head.append(tag);
 }
 
-/* Timeline: a quiet list beside the opening, on a wide screen only. The dates
-   stay readable, and the dot falls gently from day one to year ten. Day one
-   starts at the bottom of the first headline line, not at the top of the letters. */
-const years = $("years");
-const life = document.querySelector(".life");
-const headline = document.querySelector("#top h1");
+/* The two grids. Pressing a title opens its article.
+   Wide screens: one article per grid is open, and the grid makes room for it.
+   Phones: a simple feed, so the other articles stay as they are.
+   The movement is a view transition. Browsers without it simply switch. */
+const phone = matchMedia("(max-width: 760px)");
+const grids = [...document.querySelectorAll(".grid")];
+const cells = [...document.querySelectorAll(".cell")];
+const button = (cell) => cell.querySelector("h3 button");
 
-let falling = false;
+cells.forEach((cell, i) => (cell.style.viewTransitionName = `cell-${i}`));
 
-const placeLife = () => {
-  if (!life || !headline || falling) return;
-  const wide = matchMedia("(min-width: 901px)").matches;
-  if (!wide) {
-    life.style.setProperty("--shift", "0px");
-    return;
-  }
-  life.style.setProperty("--shift", "0px");
-  const probe = document.createElement("span");
-  probe.style.cssText = "display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline";
-  headline.insertBefore(probe, headline.firstChild);
-  const baseline = probe.getBoundingClientRect().top;
-  probe.remove();
-  const day = years?.querySelector("li");
-  const shift = day ? baseline - day.getBoundingClientRect().top : 0;
-  life.style.setProperty("--shift", `${Math.max(0, shift)}px`);
+const set = (cell, open) => {
+  cell.classList.toggle("open", open);
+  button(cell).setAttribute("aria-expanded", open);
 };
 
-placeLife();
-if (headline) new ResizeObserver(placeLife).observe(headline);
-const wideScreen = matchMedia("(min-width: 901px)");
-
-const startYears = () => {
-  if (!years || still || !wideScreen.matches || years.dataset.started) return;
-  years.dataset.started = "1";
-  const items = [...years.children];
-  const box = years.parentElement;
-  falling = true;
-
-  box.classList.add("play");
-  box.insertAdjacentHTML("afterbegin", `<span class="now" aria-hidden="true"></span>`);
-
-  const centres = () =>
-    items.map((item) => {
-      const mark = item.querySelector("b");
-      return mark.getBoundingClientRect().top - box.getBoundingClientRect().top + mark.offsetHeight / 2;
-    });
-
-  const markPassed = (y) => {
-    const marks = centres();
-    items.forEach((item, n) => item.classList.toggle("reached", y + 1 >= marks[n]));
-  };
-
-  const place = (y) => box.style.setProperty("--y", `${y}px`);
-
-  const watch = () => {
-    const now = box.querySelector(".now");
-    const y = now.getBoundingClientRect().top + now.offsetHeight / 2 - box.getBoundingClientRect().top;
-    markPassed(y);
-    if (falling) requestAnimationFrame(watch);
-  };
-
-  const start = centres();
-  place(start[0]);
-  markPassed(start[0]);
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      box.classList.add("fall");
-      place(centres().at(-1));
-      watch();
-      setTimeout(() => {
-        falling = false;
-        const end = centres().at(-1);
-        place(end);
-        markPassed(end);
-      }, 3100);
-    });
-  });
-
-  new ResizeObserver(() => {
-    if (falling) return;
-    const marks = centres();
-    place(marks.at(-1));
-    markPassed(marks.at(-1));
-  }).observe(box);
+const toggle = (cell) => {
+  const grid = cell.parentNode;
+  const own = [...grid.querySelectorAll(".cell")];
+  const open = !cell.classList.contains("open");
+  if (!phone.matches) own.filter((other) => other !== cell).forEach((other) => set(other, false));
+  set(cell, open);
+  if (open && !phone.matches) grid.dataset.col = own.indexOf(cell) % grid.dataset.n;
+  else delete grid.dataset.col;
 };
 
-wideScreen.addEventListener("change", () => {
-  placeLife();
-  startYears();
-});
+const press = (cell) => {
+  const change = () => {
+    const before = cell.getBoundingClientRect().top;
+    toggle(cell);
+    // Keep the title you pressed where it was, or bring it into view.
+    const after = cell.getBoundingClientRect().top;
+    scrollBy({ top: after - Math.max(before, 16), behavior: "instant" });
+  };
+  if (document.startViewTransition && !still) document.startViewTransition(change);
+  else change();
+};
 
-if (document.fonts?.ready) document.fonts.ready.then(() => {
-  placeLife();
-  startYears();
-});
-else startYears();
+const reset = () => {
+  cells.forEach((cell) => set(cell, false));
+  grids.forEach((grid) => delete grid.dataset.col);
+  if (!phone.matches) toggle(cells[0]); // shows that the articles open
+};
 
-/* What we do: the three verbs take a tail colour, once, when the heading arrives.
-   Without script, or with reduced motion, the finished underlines are simply there. */
-const say = document.querySelector(".say");
-
-if (say && !still && "IntersectionObserver" in window) {
-  say.classList.add("wait");
-  const drawn = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      drawn.disconnect();
-      say.classList.add("draw");
-    },
-    { threshold: 0.55 },
-  );
-  drawn.observe(say);
+if (cells.length) {
+  reset();
+  phone.addEventListener("change", reset);
+  cells.forEach((cell) => button(cell).addEventListener("click", () => press(cell)));
 }
 
-/* Projects: each mark plays once when it scrolls into view, and again when the
-   pointer returns to it. Without motion, visitors see the finished drawings. */
-const marks = document.querySelector(".proj");
-
-if (marks && "IntersectionObserver" in window && !still) {
-  marks.classList.add("play");
-
-  const run = (svg) =>
-    svg.getAnimations({ subtree: true }).forEach((a) => {
-      a.currentTime = 0;
-      a.play();
-    });
-
+/* Project drawings: each one plays once when it comes into view, and again when
+   its article is opened. The end state is the drawing itself. */
+if (!still && "IntersectionObserver" in window) {
+  const play = (post) =>
+    post
+      .querySelector(".drawing svg")
+      .getAnimations({ subtree: true })
+      .forEach((a) => {
+        a.currentTime = 0;
+        a.play();
+      });
   const seen = new IntersectionObserver(
     (entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        seen.unobserve(e.target);
-        run(e.target);
-      }),
-    { threshold: 0.9, rootMargin: "0px 0px -12% 0px" },
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry) => {
+          seen.unobserve(entry.target);
+          play(entry.target.closest(".post"));
+        }),
+    { threshold: 0.8 },
   );
-
-  marks.querySelectorAll("li").forEach((li) => {
-    const svg = li.querySelector("svg");
-    seen.observe(svg);
-    li.addEventListener("mouseenter", () => {
-      const done = svg.getAnimations({ subtree: true }).every((a) => a.playState === "finished");
-      if (done) run(svg);
+  document.querySelectorAll(".post").forEach((post) => {
+    post.parentNode.classList.add("play");
+    seen.observe(post.querySelector(".drawing svg"));
+    button(post).addEventListener("click", () => {
+      if (!post.classList.contains("open")) setTimeout(play, 450, post);
     });
   });
 }
@@ -173,7 +105,7 @@ const address = $("mail").textContent.trim();
 
 const updateLink = () => {
   $("send").href =
-    `mailto:${address}?subject=${encodeURIComponent("Our software")}&body=${encodeURIComponent(box.value)}`;
+    `mailto:${address}?subject=${encodeURIComponent("Enquiry")}&body=${encodeURIComponent(box.value)}`;
 };
 
 try {
@@ -195,5 +127,19 @@ $("copy").addEventListener("click", async () => {
     $("said").textContent = `Copying is blocked here. Please write to ${address}.`;
   }
 });
+
+/* "Discuss this topic" starts the message, unless something has been written already. */
+let starter = "";
+document.querySelectorAll("[data-topic]").forEach((link) =>
+  link.addEventListener("click", () => {
+    if (box.value === starter) {
+      const topic =
+        link.dataset.topic && `We would like to discuss the following topic: ${link.dataset.topic}.\n\n`;
+      box.value = starter = `Dear Peacock Labs team,\n\n${topic}Our situation:\n`;
+      updateLink();
+    }
+    setTimeout(() => box.focus({ preventScroll: true }), 700);
+  }),
+);
 
 updateLink();

@@ -2,6 +2,18 @@
 
 Newest first. Add an entry when a direction changes.
 
+## 31 December 2026
+
+- **The new design replaces the old site.** The previous files are not kept beside it.
+- **New design: a black and white journal with ruled grids.** Feedback on the first version was that it looked good but did not say what we offer. The page now opens with a plain statement and named areas of work.
+- **Formal, confident text.** The short, witty lines were memorable but unclear, and read as amateurish next to the new design. The humour stays in the project names and drawings.
+- **Dropped with the old design:** the ten-year list, "Ask this instead", the coloured underlines, "Built by lunch. Yours for ten years." and the explanation of the peacock.
+- **No icons for the areas of work.** Six small drawings were tried and looked like stock icons.
+- **The areas of work are called examples,** with an open invitation below them, so they do not read as the whole offer.
+- **Projects are phrased as the question each one investigated.** The corrected Accept All switch from 29 December stays.
+- **Links to the two published papers are back.** They are the evidence a formal page needs.
+- **The page is longer than before.** Clear explanations need the room, and most of the text stays closed until someone wants it.
+
 ## 29 December 2026
 
 - **The ten-year list stays in the wide opening only.** On a smaller screen it stacked under the button and looked out of place. The headline still says the ten years.

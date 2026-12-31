@@ -2,40 +2,46 @@
 
 ## The idea
 
-"Built by lunch. Yours for ten years." Building software got quick, owning it did not. The logo says the same: a small dot carries a tail. The dot is what you made. The feathers are everything that comes with it.
+A research journal for people who are responsible for software. The page is black and white, set in strong type on a ruled grid. Only the logo has colour.
 
-The page answers a visitor's questions in this order: Is this for me? What do you do? How do you think? Can you do it? Who are you? How do I reach you?
+The page answers a visitor's questions in this order: What do you do? Does it apply to me? How do you work? What have you investigated? Who are you? How do I reach you?
 
 ## Principles
 
-1. **One loud thing per section.** Everything beside it is quiet.
-2. **Say it once.** If two sections make the same point, cut one.
-3. **Show how we think, not how good we are.** No client logos, outcome claims or service cards.
-4. **Empty space is for emphasis, not for filling the page.** See the length limit in `TODO.md`.
-5. **Neighbouring sections must not look alike.** Not every section can be a heading, an intro and a list.
+1. **Clear before clever.** Someone who reads only the opening and the titles in the first grid should be able to say what we offer.
+2. **Trust comes from specifics:** method, evidence, deliverables and stated limits. We do not call ourselves experts.
+3. **One dramatic moment:** the question "Who will maintain what you build?" in very large type. Everything else stays calm.
+4. **The areas of work are examples.** The last row of the grid always invites other questions.
+5. **Lines, not boxes.** No cards, shadows, rounded corners or icons.
+
+## The grids
+
+Pressing a title opens its article. The open article turns black and grows, and the others make room.
+
+- Wide screens: one open article per grid. The first area of work is open from the start, to show that the articles open.
+- Up to 1099 pixels (areas of work) and 1239 pixels (questions): two columns, and the open article takes the full width.
+- Phones: a feed. Articles open in place and stay open until they are closed.
+- Without JavaScript, every article is open.
+
+To add or remove an area, copy or delete one `<article class="cell">` in `index.html`. Give the title button and the article body a new matching pair of `aria-controls` and `id`. The first grid has three columns, so multiples of three look best.
 
 ## Colour
 
 | Variable | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#dfdbd3` | `#1d1b18` | Page |
-| `--paper` | `#f3f1ed` | `#2a2723` | Alternate sections |
-| `--ink` | `#1c1916` | `#ece8e1` | Text, the dot |
-| `--soft` | `#57514a` | `#b3aca2` | Secondary text |
-| `--line` | `#b5aea3` | `#4c463f` | Dividers |
-| `--blue` | `#2430c4` | `#99a3ff` | The one accent: marks, strike-through lines, focus |
-| `--field` | `#2430c4` | `#2029a0` | Blue areas with white text |
-| `--teal` | `#007a72` | `#45b8ac` | Logo, and the underline under "build" |
-| `--bronze` | `#b56a00` | `#e0a04a` | Logo, and the underline under "study" |
-
-Teal and bronze stay in the tail, apart from those two underlines. The words themselves stay in ink. Blue still underlines "teach", and remains the accent everywhere else.
+| `--bg` | `#fff` | `#000` | Page |
+| `--ink` | `#000` | `#fff` | Text, lines, open articles |
+| `--soft` | `#555` | `#adadad` | Introductions and captions |
+| `--grey` | `#bdbdbd` | `#6a6a6a` | Shapes in the project marks |
+| `--accent` | `#2430c4` | `#99a3ff` | Logo, and the focus outline |
+| `--teal` | `#007a72` | `#45b8ac` | Logo only |
+| `--bronze` | `#b56a00` | `#e0a04a` | Logo only |
 
 ## Type
 
-- **Host Grotesk** for headings, menu, buttons and labels. Weight 500 for headings, 600 for emphasis.
-- **Literata** for reading text, 17 pixels and up.
+- **Schibsted Grotesk** for headings, menu, buttons and captions. Weight 600 for headings.
+- **STIX Two Text** for reading text, 17 pixels and up.
 - Sentence case everywhere. No capitals for labels, no coloured words in headings.
-- In What we do, study, build and teach may carry a short underline in bronze, teal and blue.
 
 ## Logo
 
@@ -47,22 +53,22 @@ Each project has one small animated drawing. They follow one rule, taken from "C
 
 > One dot, one movement, and a finished shape that says the title.
 
-- Only the black dot and flat blue shapes. No outlines around the mark, no shadows, no text.
+- Only the black dot and flat grey shapes. No outlines around the mark, no shadows, no text. In an open black article the dot is white.
 - 1.3 to 2 seconds, with the easing `cubic-bezier(.5, 0, .3, 1)`: slow start, slow finish.
 - The line never shows ahead of the dot that draws it.
 - The finished drawing must make sense without motion and stay clear at 72 pixels.
-- If a mark needs a caption, redraw it.
+- The project name stands below its mark. It is the only place where the humour of the names shows.
 - Overkill is the one exception: it uses a hammer blow with a hard hit, because that is the joke.
 
 The keyframes for lines are generated. A path is sampled at equal steps in time, and the same samples drive both the dot and the length of the line. To change a path, generate both again.
 
 ## Voice
 
-Direct, dry and specific. Short sentences. The joke carries the point, it does not decorate it.
+Professional, precise and confident. Complete sentences.
 
-- Say what happens to people, not what technology enables.
-- "We built", "we asked", "we teach". No "we empower", "we leverage" or "solutions".
-- No em dashes, superlatives or promises about transformation.
+- Name the service first, then say who it is for.
+- Describe what we do and what the client receives. No slogans, jokes or rhythmic one-liners in the text.
+- State limits openly. It is part of the promise.
+- No em dashes, superlatives or promises about transformation. No "solutions" without saying what they are.
 - Do not claim that everybody knows, thinks or does something.
 - British spelling.
-- If a sentence would fit on any consultancy's website, rewrite it.

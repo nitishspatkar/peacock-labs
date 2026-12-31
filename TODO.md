@@ -16,19 +16,20 @@ Tick things off, add lines, delete what no longer matters. Private points (name 
 
 ## To decide
 
-- [ ] What happens after someone writes to us? One sentence beside the contact form.
-- [ ] Do our names appear in About?
-- [ ] Who is the page for first? Assumed: organisations whose people start building their own tools with AI.
+- [ ] Names, roles and one line of background each for "Researchers and engineers".
+- [ ] Do we want to promise clients the source code in every case? The page says so.
+- [ ] Can we deliver everything listed under "Deliverables"?
+- [ ] Which areas of work do we want most? Put those first.
 - [ ] English only, or German too?
 
 ## Find out
 
 - [ ] Show the page to five people for ten seconds. Can they say what we do?
-- [ ] On a laptop, does the opening leave room to see that there is more below?
+- [ ] Do people notice that the articles open?
 
 ## Keep it this way
 
-- At most 5.5 screens on a laptop (1280 x 800) and 7.5 on a phone (375 x 740). New content replaces old content.
+- At most 8 screens on a laptop (1280 x 800) and 11 on a phone (375 x 740), as the page first loads. New content replaces old content.
 - Works from 320 pixels wide, in light and dark mode, with the keyboard and with reduced motion.
 - No library, no build step, nothing from other servers except GoatCounter.
 - Nothing invented: no clients, numbers or claims we cannot back up.
