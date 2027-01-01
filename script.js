@@ -24,6 +24,10 @@ const phone = matchMedia("(max-width: 760px)");
 const grids = [...document.querySelectorAll(".grid")];
 const cells = [...document.querySelectorAll(".cell")];
 const button = (cell) => cell.querySelector("h3 button");
+const areas = document.querySelector("#help .grid");
+
+/* Six or eight areas keep three columns. Seven uses four, then three. */
+if (areas) areas.dataset.n = areas.querySelectorAll(".cell").length === 7 ? "4" : "3";
 
 cells.forEach((cell, i) => (cell.style.viewTransitionName = `cell-${i}`));
 

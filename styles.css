@@ -193,7 +193,8 @@ h1 {
   border-width: 0 1px 1px 0;
   background: var(--bg);
 }
-.cell:nth-child(3n) {
+.grid[data-n="3"] .cell:nth-child(3n),
+.grid[data-n="4"] .cell:nth-child(4n) {
   border-right-width: 0;
 }
 .cell h3 {
@@ -311,7 +312,8 @@ h4 {
     grid-column: 1/-1;
   }
   .cell,
-  .cell:nth-child(3n) {
+  .grid[data-n="3"] .cell:nth-child(3n),
+  .grid[data-n="4"] .cell:nth-child(4n) {
     border-right-width: 1px;
   }
 }
@@ -334,14 +336,16 @@ h4 {
   background: var(--ink);
   color: var(--bg);
 }
+.posts .grid {
+  margin-top: 52px;
+}
 .grid[data-n="4"] {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 52px;
 }
 .grid[data-n="4"] .cell {
   border-right-width: 1px;
 }
-.grid[data-n="4"] .cell:nth-child(4) {
+.grid[data-n="4"] .cell:nth-child(4n) {
   border-right-width: 0;
 }
 .grid[data-n="4"][data-col="0"] {
@@ -658,7 +662,8 @@ footer {
     margin-inline: calc(var(--gutter) * -1);
   }
   .cell,
-  .cell:nth-child(3n) {
+  .grid[data-n="3"] .cell:nth-child(3n),
+  .grid[data-n="4"] .cell:nth-child(4n) {
     border-right: 0;
     padding: 22px var(--gutter) 24px;
     display: block;

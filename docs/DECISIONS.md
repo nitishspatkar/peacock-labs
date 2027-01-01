@@ -2,6 +2,12 @@
 
 Newest first. Add an entry when a direction changes.
 
+## 1 January 2027
+
+- **The areas grid can grow.** Six or eight areas keep three columns. Seven uses four on the first row and three on the second.
+- **A seventh area: turning data into an account people can use.** The work starts by deciding which figures matter, including ones that are not obvious, then records what the data shows and how sure each finding is.
+- **The opening no longer says "AI-built",** and the closed-article lists are called "What you receive". The earlier labels read as a narrower offer and as a proposal document.
+
 ## 31 December 2026
 
 - **The new design replaces the old site.** The previous files are not kept beside it.

@@ -9,7 +9,7 @@ The page answers a visitor's questions in this order: What do you do? Does it ap
 ## Principles
 
 1. **Clear before clever.** Someone who reads only the opening and the titles in the first grid should be able to say what we offer.
-2. **Trust comes from specifics:** method, evidence, deliverables and stated limits. We do not call ourselves experts.
+2. **Trust comes from specifics:** method, evidence, what the client receives, and stated limits. We do not call ourselves experts.
 3. **One dramatic moment:** the question "Who will maintain what you build?" in very large type. Everything else stays calm.
 4. **The areas of work are examples.** The last row of the grid always invites other questions.
 5. **Lines, not boxes.** No cards, shadows, rounded corners or icons.
@@ -19,11 +19,11 @@ The page answers a visitor's questions in this order: What do you do? Does it ap
 Pressing a title opens its article. The open article turns black and grows, and the others make room.
 
 - Wide screens: one open article per grid. The first area of work is open from the start, to show that the articles open.
-- Up to 1099 pixels (areas of work) and 1239 pixels (questions): two columns, and the open article takes the full width.
+- Up to 1099 pixels (areas of work) and 1239 pixels (questions, and the areas of work when they use four columns): two columns, and the open article takes the full width.
 - Phones: a feed. Articles open in place and stay open until they are closed.
 - Without JavaScript, every article is open.
 
-To add or remove an area, copy or delete one `<article class="cell">` in `index.html`. Give the title button and the article body a new matching pair of `aria-controls` and `id`. The first grid has three columns, so multiples of three look best.
+To add or remove an area, copy or delete one `<article class="cell">` in `index.html`. Give the title button and the article body a new matching pair of `aria-controls` and `id`. The script counts the areas. Six or eight use three columns. Seven uses four on the first row and three on the second.
 
 ## Colour
 

@@ -18,8 +18,9 @@ Tick things off, add lines, delete what no longer matters. Private points (name 
 
 - [ ] Names, roles and one line of background each for "Researchers and engineers".
 - [ ] Do we want to promise clients the source code in every case? The page says so.
-- [ ] Can we deliver everything listed under "Deliverables"?
+- [ ] Can we deliver everything listed under "What you receive"?
 - [ ] Which areas of work do we want most? Put those first.
+- [ ] Name the venues, if the page should say more than "We publish our research."
 - [ ] English only, or German too?
 
 ## Find out
